@@ -17,7 +17,6 @@ class JsonSerializer:
                 "unit": data.unit,
                 "timestamp": data.timestamp,
             })
-
         return json_dict
 
 
