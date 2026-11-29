@@ -12,9 +12,7 @@ from tools.TestStepsVerificator.StepsVerficator import TesStepsVerifcator
 def test_device_simulator(data: GenerateSimulations ):
 
     test = TesStepsVerifcator()
-
-
-
+    
     try:
 
         sensor = TemperatureSensor(
