@@ -4,7 +4,7 @@ import pytest
 
 from iot_platform.domain.devices.temperature_sensor import TemperatureSensor
 from iot_platform.simulation.device_simulator import DeviceSimulator
-from iot_platform.tests.units.simulation.tools_device_simulation import GenerateParameters, GenerateSimulations
+from iot_platform.tests.units.simulation.tools_device_simulation import GenerateParameters, GenerateSimulations, Cases
 from tools.TestStepsVerificator.StepsVerficator import TesStepsVerifcator
 
 
@@ -12,6 +12,7 @@ from tools.TestStepsVerificator.StepsVerficator import TesStepsVerifcator
 def test_device_simulator(data: GenerateSimulations ):
 
     test = TesStepsVerifcator()
+
 
 
     try:
@@ -27,4 +28,11 @@ def test_device_simulator(data: GenerateSimulations ):
         readings = simulator.generate_readings(device=sensor, count=data.count)
 
     except  Exception as e :
-        print(e)
+        if data.case  == Cases.countIsAStr:
+            if isinstance(e, TypeError):
+                test.add_test(condition= True, fail_msg=f'e != Type Error')
+                assert test.received_results == test.expected_results
+        if data.case != Cases.countIsAStr:
+            test.add_test(condition=False, fail_msg=f'not expected error happended {e}')
+
+    assert test.received_results == test.expected_results
